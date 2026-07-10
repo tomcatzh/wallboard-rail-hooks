@@ -12,10 +12,10 @@
 //   rail_accessory(-drop, body, w = 11.9);
 //
 // Body contract for custom shapes: body_pts continues the outline from
-// (-pad_back, body_back_y) at the bottom of the wall pad, draws your shape
-// clockwise, and ends on the front plane; rail_accessory closes the outline
-// via (plate_t, -pad_top_drop) and up the plate front face, which keeps the
-// rail-zone face flat as the interface requires.
+// (-pad_back, body_back_y), below the localized wall-contact pad, draws your
+// shape clockwise, and ends on the front plane; rail_accessory closes the
+// outline via (plate_t, -pad_top_drop) and up the plate front face, which keeps
+// the rail-zone face flat as the interface requires.
 //
 // FIXED mount params are test-fit validated - do not override in design files
 // (exception: arm_gusset_r may be tuned or zeroed if the rail interior fouls).
@@ -31,6 +31,13 @@ cap_h = 0.5;
 cap_back = 0.8;
 pad_back = 0.8;
 pad_top_drop = 8.0;
+// Localized pressure face below the rail. Test-selected 2026-07-10: the face
+// reaches 2.0 mm behind X=0, starts 8 mm below the rail bottom datum, and is
+// 5 mm tall. pad_back remains the baseline contour and J-body datum.
+wall_contact_back = 2.0;
+wall_contact_below_rail = 8.0;
+wall_contact_h = 5.0;
+wall_contact_j_clearance = 0.2;
 // slanted finger tip (original feature) with rounded point
 tip_taper = 1.5;
 tip_r = 0.4;
@@ -56,10 +63,23 @@ arm_span = slot_gap + finger_t;
 gusset_r_eff = min(arm_gusset_r, arm_span - arm_edge_r);
 tip_ang = atan(tip_taper / finger_t);
 tip_cy = y_tip + tip_r * (1 + sin(tip_ang)) / cos(tip_ang);
+rail_bottom_drop = pad_top_drop;
+wall_contact_top_y = -rail_bottom_drop - wall_contact_below_rail;
+wall_contact_bottom_y = wall_contact_top_y - wall_contact_h;
+wall_contact_extra = wall_contact_back - pad_back;
+wall_contact_ramp_top = wall_contact_extra;
+
+function wall_contact_ramp_bottom(body_back_y) =
+  min(wall_contact_extra,
+      wall_contact_bottom_y - body_back_y - wall_contact_j_clearance);
 
 assert(plate_t > 0.5, "derived plate thickness too small - check head dims");
 assert(slot_gap - fil_f - fil_p > 1.6, "fillets leave too little flat seat for the rail lip");
 assert(pad_top_drop > finger_len + 1, "wall pad must start clearly below the finger tip");
+assert(wall_contact_extra > 0 && wall_contact_h > 0,
+       "wall contact face must extend beyond the baseline pad and have positive height");
+assert(wall_contact_top_y + wall_contact_ramp_top < -pad_top_drop - pad_back,
+       "wall contact top ramp reaches the rail-zone pad");
 assert(arm_gusset_r >= 0 && arm_edge_r >= 0 && arm_edge_r < arm_t, "bad gusset/edge radius");
 assert(arm_t + gusset_r_eff < y_top - cap_h - 0.5, "arc gusset reaches the top cap");
 assert(finger_len - tip_taper - fillet_finger_root > 1, "tip taper leaves too little straight inner face");
@@ -75,7 +95,8 @@ fil_p_pts = fil_p > 0
 // ===== FIXED SECTION - the mount outline, from the plate top-front corner
 // counterclockwise: top cap, plate back, arc gusset, rounded bridge edge,
 // finger with slanted rounded tip, slot-corner fillets, lip-contact face,
-// wall-pad ramp, down the pad face to body_back_y where the body takes over.
+// baseline wall-pad ramp, localized pressure face, then down to body_back_y
+// where the body takes over.
 function rail_mount_pts(body_back_y) = concat(
   [[x_pf, y_top],
    [-cap_back, y_top],
@@ -100,6 +121,10 @@ function rail_mount_pts(body_back_y) = concat(
   fil_p_pts,
   [[x_pb, -pad_top_drop],
    [-pad_back, -pad_top_drop - pad_back],
+   [-pad_back, wall_contact_top_y + wall_contact_ramp_top],
+   [-wall_contact_back, wall_contact_top_y],
+   [-wall_contact_back, wall_contact_bottom_y],
+   [-pad_back, wall_contact_bottom_y - wall_contact_ramp_bottom(body_back_y)],
    [-pad_back, body_back_y]]
 );
 
@@ -107,7 +132,16 @@ function rail_mount_pts(body_back_y) = concat(
 // chamfers (ch=0 disables). Lies side-face-down: already the right FDM pose.
 module rail_accessory(body_back_y, body_pts, w, ch = 0.4) {
   assert(w > 2 * ch + 1, "part width too small for the side chamfer");
+  assert(wall_contact_ramp_bottom(body_back_y) > 0,
+         "body starts too high for the wall-contact bottom ramp");
+  assert(wall_contact_bottom_y - wall_contact_ramp_bottom(body_back_y)
+           >= body_back_y + wall_contact_j_clearance,
+         "wall-contact pad reaches the custom body; lower body_back_y");
   pts = concat(rail_mount_pts(body_back_y), body_pts, [[x_pf, -pad_top_drop]]);
+  echo(str("rail_accessory: wall contact = ", wall_contact_back,
+           " mm at y = ", wall_contact_top_y, "..", wall_contact_bottom_y,
+           "; ramps = ", wall_contact_ramp_top, "/",
+           wall_contact_ramp_bottom(body_back_y), "; width = ", w));
   if (ch > 0) {
     steps = 2;
     dz = ch / steps;
@@ -155,6 +189,7 @@ function j_hook_body(drop, r_out, r_in, lift = 0.7, sweep = 205, extra = 0,
 
 echo(str("rail-mount lib: plate_t = ", plate_t, " (expect 2.2); head depth = ",
          x_pf - x_fb, " (expect ", head_depth, ")"));
-echo(str("rail-mount lib: cap = ", plate_t + cap_back, " / pad = ", plate_t + pad_back,
-         " (expect 3.0/3.0); lip seat = ", slot_gap - fil_f - fil_p,
+echo(str("rail-mount lib: cap = ", plate_t + cap_back, " / base pad = ",
+         plate_t + pad_back, " (expect 3.0/3.0); wall contact back = ",
+         wall_contact_back, "; lip seat = ", slot_gap - fil_f - fil_p,
          "; claw total = ", arm_t + finger_len, " (target 9.0)"));
