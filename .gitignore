@@ -1,7 +1,8 @@
-# generated render artifacts - reproduce via docker scad-render (see wiki/outputs/hook-scad-v1.md)
+# generated render artifacts - reproduce via docker scad-render (see .llmwiki/wiki/outputs/hook-scad-v1.md)
 /out/
 
 # local machine noise
 .DS_Store
 /AGENTS.md
 /CLAUDE.md
+/.llmwiki/
