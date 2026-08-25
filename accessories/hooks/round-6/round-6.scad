@@ -9,7 +9,7 @@
 // Printing in the library's normal side-face-down orientation leaves the round
 // rod 2.95 mm above the bed at its lowest Z point, so supports are expected.
 
-include <../../lib/rail-mount.scad>
+include <../../../lib/rail-mount.scad>
 
 /* [Design] */
 // Mount width along the rail; kept at the measured original width.

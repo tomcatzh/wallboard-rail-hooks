@@ -1,7 +1,7 @@
 // IKEA RIBBA recessed-back frame bracket, for use as a spaced pair.
 // The 22 mm cavity depth comes from the user's physical measurement.
 
-include <../../lib/rail-mount.scad>
+include <../../../lib/rail-mount.scad>
 
 part_w = 24.0;
 recess_depth = 22.0;

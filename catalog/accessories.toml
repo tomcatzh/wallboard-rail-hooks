@@ -1,64 +1,71 @@
 schema_version = 1
 
+# Shared library lives at the top level (lib/). Each accessory has its own
+# subdirectory under accessories/<family>/<accessory>/ and its own local
+# .llmwiki whose index documents that part. The repository-root .llmwiki is the
+# read-only ancestor holding the shared rail interface and cross-cutting
+# knowledge (rail-hook/mounting-rail entities, library architecture, strength
+# review, render-validation strategy).
+
 [[accessory]]
 id = "hook-classic"
 family = "hooks"
-source = "accessories/hooks/classic.scad"
+source = "accessories/hooks/classic/classic.scad"
 output_stem = "hook-classic"
-wiki = "wiki/outputs/hook-scad-v1.md"
+wiki = "accessories/hooks/classic/.llmwiki/wiki/index.md"
 status = "production"
 support = "none"
 
 [[accessory]]
 id = "hook-wide25"
 family = "hooks"
-source = "accessories/hooks/wide-25.scad"
+source = "accessories/hooks/wide-25/wide-25.scad"
 output_stem = "hook-wide25"
-wiki = "wiki/accessories/hook-wide25.md"
+wiki = "accessories/hooks/wide-25/.llmwiki/wiki/index.md"
 status = "production"
 support = "none"
 
 [[accessory]]
 id = "hook-round6"
 family = "hooks"
-source = "accessories/hooks/round-6.scad"
+source = "accessories/hooks/round-6/round-6.scad"
 output_stem = "hook-round6"
-wiki = "wiki/accessories/hook-round6.md"
+wiki = "accessories/hooks/round-6/.llmwiki/wiki/index.md"
 status = "prototype"
 support = "localized"
 
 [[accessory]]
 id = "hook-round6-short"
 family = "hooks"
-source = "accessories/hooks/round-6-short.scad"
+source = "accessories/hooks/round-6-short/round-6-short.scad"
 output_stem = "hook-round6-short"
-wiki = "wiki/accessories/hook-round6-short.md"
+wiki = "accessories/hooks/round-6-short/.llmwiki/wiki/index.md"
 status = "prototype"
 support = "localized"
 
 [[accessory]]
 id = "hook-round6-ultra-short"
 family = "hooks"
-source = "accessories/hooks/round-6-ultra-short.scad"
+source = "accessories/hooks/round-6-ultra-short/round-6-ultra-short.scad"
 output_stem = "hook-round6-ultra-short"
-wiki = "wiki/accessories/hook-round6-ultra-short.md"
+wiki = "accessories/hooks/round-6-ultra-short/.llmwiki/wiki/index.md"
 status = "prototype"
 support = "localized"
 
 [[accessory]]
 id = "hook-keyhole9"
 family = "pegs"
-source = "accessories/pegs/keyhole-9.scad"
+source = "accessories/pegs/keyhole-9/keyhole-9.scad"
 output_stem = "hook-keyhole9"
-wiki = "wiki/accessories/hook-keyhole9.md"
+wiki = "accessories/pegs/keyhole-9/.llmwiki/wiki/index.md"
 status = "prototype"
 support = "localized"
 
 [[accessory]]
 id = "frame-ribba22"
 family = "frames"
-source = "accessories/frames/ribba-22.scad"
+source = "accessories/frames/ribba-22/ribba-22.scad"
 output_stem = "frame-ribba22"
-wiki = "wiki/accessories/frame-ribba22.md"
+wiki = "accessories/frames/ribba-22/.llmwiki/wiki/index.md"
 status = "prototype"
 support = "none"

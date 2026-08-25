@@ -13,7 +13,7 @@
 // continuous cubic-Bezier loft contracts the width to the unchanged Ø6 circular
 // section only at the lowest point of the load-bearing arc.
 
-include <../../lib/rail-mount.scad>
+include <../../../lib/rail-mount.scad>
 
 /* [Design] */
 part_w = 11.9;

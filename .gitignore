@@ -3,6 +3,9 @@
 
 # local machine noise
 .DS_Store
-/AGENTS.md
-/CLAUDE.md
-/.llmwiki/
+
+# agent instruction files and all LLM wiki scopes (repo-root shared layer and
+# every accessory's own nested .llmwiki) are local-only and never committed
+**/AGENTS.md
+**/CLAUDE.md
+**/.llmwiki/

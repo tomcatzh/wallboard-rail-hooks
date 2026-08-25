@@ -4,21 +4,19 @@
 
 Parametric, 3D-printable hooks for the Youbang GuaGuaQiang Parallel wallboard rail. The project captures a validated rail-claw interface in a reusable OpenSCAD library, then builds interchangeable accessories on top of it.
 
-![Original hook installed on the rail](raw/rail/hook-full-view.jpg)
-
 ## What Is Here
 
 The repository currently includes seven printable accessories:
 
 | Model | File | Purpose |
 |---|---|---|
-| Classic | `accessories/hooks/classic.scad` | 17 mm-span hook based on the original profile |
-| Wide 25 | `accessories/hooks/wide-25.scad` | 25 mm-span hook with a 4.4 mm reinforced shank for the longer reach |
-| Round 6 | `accessories/hooks/round-6.scad` | 25 mm-span hook whose front body blends into a centered, unthreaded Ø6 mm round rod with a spherical tip |
-| Round 6 Short | `accessories/hooks/round-6-short.scad` | Independent 33.6 mm-tall sibling with an exact 11.9 mm D-shaped root: flat on both print sides, clean above, and bottom-filled into the Ø6 / 25 mm J envelope |
-| Round 6 Ultra Short | `accessories/hooks/round-6-ultra-short.scad` | Rail-only 28.6 mm-tall experiment that disables the 5 mm lower wall-contact face and raises the unchanged Ø6 / 25 mm J envelope to a new flat `Y=-17.4` bottom |
-| Keyhole 9 | `accessories/pegs/keyhole-9.scad` | Short 8 mm mushroom peg for a 9.5/4.0 mm keyhole plate, using a Ø9 head and Ø3.8 capture neck |
-| RIBBA 22 | `accessories/frames/ribba-22.scad` | Pair-use 24 mm saddle with an exact 22 mm flat reach; its raised free bearing edge sits 12 mm below the mount top, reinforced by a full-width diagonal gusset with tangent concave inner fillets |
+| Classic | `accessories/hooks/classic/classic.scad` | 17 mm-span hook based on the original profile |
+| Wide 25 | `accessories/hooks/wide-25/wide-25.scad` | 25 mm-span hook with a 4.4 mm reinforced shank for the longer reach |
+| Round 6 | `accessories/hooks/round-6/round-6.scad` | 25 mm-span hook whose front body blends into a centered, unthreaded Ø6 mm round rod with a spherical tip |
+| Round 6 Short | `accessories/hooks/round-6-short/round-6-short.scad` | Independent 33.6 mm-tall sibling with an exact 11.9 mm D-shaped root: flat on both print sides, clean above, and bottom-filled into the Ø6 / 25 mm J envelope |
+| Round 6 Ultra Short | `accessories/hooks/round-6-ultra-short/round-6-ultra-short.scad` | Rail-only 28.6 mm-tall experiment that disables the 5 mm lower wall-contact face and raises the unchanged Ø6 / 25 mm J envelope to a new flat `Y=-17.4` bottom |
+| Keyhole 9 | `accessories/pegs/keyhole-9/keyhole-9.scad` | Short 8 mm mushroom peg for a 9.5/4.0 mm keyhole plate, using a Ø9 head and Ø3.8 capture neck |
+| RIBBA 22 | `accessories/frames/ribba-22/ribba-22.scad` | Pair-use 24 mm saddle with an exact 22 mm flat reach; its raised free bearing edge sits 12 mm below the mount top, reinforced by a full-width diagonal gusset with tangent concave inner fillets |
 
 All models use the fixed rail interface in [`lib/rail-mount.scad`](lib/rail-mount.scad), either directly or through the parametric J-hook helper in [`lib/j-hook.scad`](lib/j-hook.scad).
 
@@ -34,13 +32,13 @@ All models use the fixed rail interface in [`lib/rail-mount.scad`](lib/rail-moun
 The `.scad` files work with OpenSCAD. From the repository root:
 
 ```bash
-openscad -o hook-classic.stl accessories/hooks/classic.scad
-openscad -o hook-wide25.stl accessories/hooks/wide-25.scad
-openscad -o hook-round6.stl accessories/hooks/round-6.scad
-openscad -o hook-round6-short.stl accessories/hooks/round-6-short.scad
-openscad -o hook-round6-ultra-short.stl accessories/hooks/round-6-ultra-short.scad
-openscad -o hook-keyhole9.stl accessories/pegs/keyhole-9.scad
-openscad -o frame-ribba22.stl accessories/frames/ribba-22.scad
+openscad -o hook-classic.stl accessories/hooks/classic/classic.scad
+openscad -o hook-wide25.stl accessories/hooks/wide-25/wide-25.scad
+openscad -o hook-round6.stl accessories/hooks/round-6/round-6.scad
+openscad -o hook-round6-short.stl accessories/hooks/round-6-short/round-6-short.scad
+openscad -o hook-round6-ultra-short.stl accessories/hooks/round-6-ultra-short/round-6-ultra-short.scad
+openscad -o hook-keyhole9.stl accessories/pegs/keyhole-9/keyhole-9.scad
+openscad -o frame-ribba22.stl accessories/frames/ribba-22/ribba-22.scad
 ```
 
 The project also has a Docker-based render workflow used for verification. See [the project skill](.agents/skills/wallboard-rail-mount/SKILL.md) for the exact command and mesh checks.
@@ -60,7 +58,7 @@ The project also has a Docker-based render workflow used for verification. See [
 Create each real family under `accessories/<family>/`, keep the rail interface fixed, and make new accessories through `rail_accessory()`:
 
 ```scad
-include <../../lib/j-hook.scad>
+include <../../../lib/j-hook.scad>
 
 body = j_hook_body(drop = 22.3, r_out = 8.5, r_in = 5.5);
 rail_accessory(-22.3, body, w = 11.9);
@@ -71,36 +69,24 @@ For a new custom body, continue the polygon from `(-pad_back, body_back_y)`, bel
 ## Repository Layout
 
 ```text
-accessories/hooks/classic.scad          17 mm classic J hook
-accessories/hooks/wide-25.scad          Reinforced 25 mm J hook
-accessories/hooks/round-6.scad          25 mm J hook with centered Ø6 mm round rod
-accessories/hooks/round-6-short.scad    Minimum-height Ø6 J with a bottom-fused eccentric root
-accessories/hooks/round-6-ultra-short.scad  Rail-only 28.6 mm-tall Ø6 J hook
-accessories/pegs/keyhole-9.scad         Short Ø9/Ø3.8 keyhole mushroom peg
-accessories/frames/ribba-22.scad        Pair-use saddle for a 22 mm recessed frame back
-catalog/accessories.toml                Machine-readable accessory registry
-lib/rail-mount.scad                     Shared, fixed rail interface
-lib/j-hook.scad                         Reusable parametric J-hook body helper
-raw/rail/                               Rail and original-hook references
-raw/accessories/                        Accessory-specific references
-wiki/accessories/                       Per-accessory design records
-wiki/                                   Measurements, decisions, and validation history
-.agents/skills/wallboard-rail-mount/    Reusable design and render workflow
+accessories/hooks/classic/classic.scad          17 mm classic J hook
+accessories/hooks/wide-25/wide-25.scad          Reinforced 25 mm J hook
+accessories/hooks/round-6/round-6.scad          25 mm J hook with centered Ø6 mm round rod
+accessories/hooks/round-6-short/round-6-short.scad       Minimum-height Ø6 J with a bottom-fused eccentric root
+accessories/hooks/round-6-ultra-short/round-6-ultra-short.scad   Rail-only 28.6 mm-tall Ø6 J hook
+accessories/pegs/keyhole-9/keyhole-9.scad       Short Ø9/Ø3.8 keyhole mushroom peg
+accessories/frames/ribba-22/ribba-22.scad       Pair-use saddle for a 22 mm recessed frame back
+catalog/accessories.toml                        Machine-readable accessory registry
+lib/rail-mount.scad                             Shared, fixed rail interface
+lib/j-hook.scad                                 Reusable parametric J-hook body helper
+.agents/skills/wallboard-rail-mount/            Reusable design and render workflow
 ```
+
+Each accessory subdirectory also carries its own local `AGENTS.md`/`CLAUDE.md` and `.llmwiki/` (design records). These are project-local files kept out of Git.
 
 ## Documentation
 
-The [`wiki/`](wiki/index.md) records the measurements, fit decisions, stress review, and version history. In particular:
-
-- [Model history and v8 library split](wiki/outputs/hook-scad-v1.md)
-- [Library boundaries and dependency direction](wiki/topics/library-architecture.md)
-- [25 mm hook sizing notes](wiki/accessories/hook-wide25.md)
-- [Ø6 mm round-rod hook prototype](wiki/accessories/hook-round6.md)
-- [Minimum-height Ø6 mm round-rod sibling](wiki/accessories/hook-round6-short.md)
-- [Rail-only 28.6 mm Round 6 Ultra Short](wiki/accessories/hook-round6-ultra-short.md)
-- [Ø9/Ø3.8 short keyhole mushroom peg](wiki/accessories/hook-keyhole9.md)
-- [RIBBA 22 recessed-back frame saddle](wiki/accessories/frame-ribba22.md)
-- [Strength review and limitations](wiki/outputs/hook-strength-review.md)
+The shared rail-interface knowledge and design history live in the project-local `.llmwiki` (kept out of Git). Its cross-cutting pages include the model version history and v8 library split, the library boundaries and dependency direction, and the strength review with its limitations. Each accessory's specific geometry, print, and verification notes live in that accessory's own `.llmwiki` (e.g. `accessories/hooks/classic/.llmwiki/`), and each accessory's index links back to this shared page.
 
 ## License
 

@@ -7,7 +7,7 @@
 // carry the load into the full-width body. The head has a flat rear shoulder
 // and a shallow rounded front for easy insertion through the large opening.
 
-include <../../lib/rail-mount.scad>
+include <../../../lib/rail-mount.scad>
 
 /* [Keyhole fit] */
 head_d = 9.0;
